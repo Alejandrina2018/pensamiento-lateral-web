@@ -25,13 +25,15 @@ import {
   INSTITUCIONES_RELATED_SLUGS,
   INSTITUCIONES_FINAL_CTA,
 } from "@/lib/data/instituciones";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved hero's first paragraph.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: `${INSTITUCIONES_HERO.eyebrow} — Pensamiento Lateral`,
   description: INSTITUCIONES_HERO.body[0],
-};
+  path: "/instituciones",
+});
 
 // Local fallback while these two cases don't have a Sanity featuredImage
 // yet — keyed by the caseStudy's own `slug` (stable identifier, not the

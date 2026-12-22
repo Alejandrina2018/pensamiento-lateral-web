@@ -26,13 +26,15 @@ import {
   EMPRESAS_RELATED_SLUGS,
   EMPRESAS_FINAL_CTA,
 } from "@/lib/data/empresas";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved hero's first paragraph.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: `${EMPRESAS_HERO.eyebrow} — Pensamiento Lateral`,
   description: EMPRESAS_HERO.body[0],
-};
+  path: "/empresas",
+});
 
 export default async function EmpresasPage() {
   const relatedInsights = await getRelatedInsights(EMPRESAS_RELATED_SLUGS);

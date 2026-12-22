@@ -100,6 +100,18 @@ export default async function InsightArticlePage({ params }: PageProps) {
     ...(jsonLdImageUrl ? { image: jsonLdImageUrl } : {}),
   };
 
+  // BreadcrumbList JSON-LD (Etapa 2.1, CLAUDE.md #28) — invisible
+  // structured data only, no visible Breadcrumbs UI added here.
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Insights", item: `${SITE_URL}/insights` },
+      { "@type": "ListItem", position: 3, name: insight.title, item: canonical },
+    ],
+  };
+
   return (
     <>
       {/* < escaping prevents a literal "</script>" inside any
@@ -108,6 +120,10 @@ export default async function InsightArticlePage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
       <ArticleLayout insight={insight} relatedInsights={relatedInsights} />
     </>

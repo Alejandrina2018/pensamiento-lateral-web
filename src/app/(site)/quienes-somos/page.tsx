@@ -18,13 +18,15 @@ import { CACHE_TAGS } from "@/sanity/lib/tags";
 import { formatPublicationMonth } from "@/sanity/lib/formatPublicationMonth";
 import { urlFor } from "@/sanity/lib/image";
 import type { PressItemResult, SanityAuthor } from "@/sanity/lib/types";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved opening paragraph.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Quiénes somos — Pensamiento Lateral",
   description: QUIENES_SOMOS_INTRO.paragraphs[0],
-};
+  path: "/quienes-somos",
+});
 
 // Temporary fallback while these two authors don't have a Sanity image
 // yet — keyed by the author's Sanity `slug` (stable identifier, not the

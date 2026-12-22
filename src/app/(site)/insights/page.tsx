@@ -8,6 +8,7 @@ import { CACHE_TAGS } from "@/sanity/lib/tags";
 import type { InsightListItem } from "@/sanity/lib/types";
 import { toInsightPreviewData } from "@/sanity/lib/insightPreview";
 import type { InsightFilterCategory } from "@/types/content";
+import { buildMetadata } from "@/lib/seo";
 
 // Verbatim from content/final-copy.md — <!-- ROUTE: /insights -->
 const INTRO = "Análisis, reflexiones y aprendizajes que surgen de investigaciones propias y del análisis de tendencias.";
@@ -22,10 +23,11 @@ const FILTERS: Array<{ label: string; value: InsightFilterCategory | "Todos" }> 
   { label: "Tendencias", value: "Tendencias" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Insights — Pensamiento Lateral",
   description: INTRO,
-};
+  path: "/insights",
+});
 
 type PageProps = {
   searchParams: Promise<{ categoria?: string }>;

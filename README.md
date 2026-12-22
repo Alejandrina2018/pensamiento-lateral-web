@@ -30,7 +30,7 @@ npm run build   # build de producción + type-check
 ## Required production configuration
 
 El sitio no tiene **ninguna vía de contacto funcional** sin estas dos
-variables configuradas en el entorno de producción (Vercel):
+variables configuradas en el entorno de producción (Netlify):
 
 - `NEXT_PUBLIC_WHATSAPP_NUMBER`
 - `NEXT_PUBLIC_CONTACT_EMAIL`
@@ -43,7 +43,43 @@ texto, sin ningún botón de acción.
 
 No incluir valores reales en este repositorio. Completar `.env.local`
 (desarrollo, gitignorado) a partir de `.env.local.example`, y configurar
-las mismas variables en el proyecto de Vercel antes de lanzar.
+las mismas variables en el sitio de Netlify antes de lanzar.
+
+## Deploy
+
+**Netlify**, conectado directo al repositorio de GitHub — no hay
+`vercel.json` ni configuración de esa plataforma en este proyecto.
+
+- Push a `main` → build y publicación automática a producción
+  (`https://pensamientolateral.com.ar`).
+- Cada Pull Request hacia `main` dispara un **Deploy Preview** de Netlify
+  automático, sin tocar producción — es el flujo para revisar cambios
+  antes de mergear (ver CLAUDE.md #31).
+- No hay `netlify.toml` versionado todavía: el build command y el plugin
+  de Next.js están configurados desde el dashboard de Netlify, no en el
+  repo.
+
+## SEO / Analytics
+
+- **Google Analytics 4**: implementado (`@next/third-parties/google`,
+  montado en `(site)/layout.tsx`), condicionado a
+  `NEXT_PUBLIC_GA_MEASUREMENT_ID` — sin esa variable, no se renderiza
+  nada.
+- **Google Search Console**: el dominio de producción ya está
+  verificado.
+- **sitemap.xml**: generado dinámicamente en `src/app/sitemap.ts` (rutas
+  estáticas + slugs de Casos e Insights desde Sanity) y ya enviado a
+  Search Console.
+- **robots.txt**: `src/app/robots.ts`, permite explícitamente Googlebot,
+  Bingbot y OAI-SearchBot además de la regla genérica (CLAUDE.md #29).
+- **Metadata por página** (canonical, Open Graph, Twitter): ver
+  `src/lib/seo.ts` (`buildMetadata`, usado por las páginas estáticas) y
+  los `generateMetadata` propios de `/casos/[slug]` e `/insights/[slug]`
+  (estos dos, además, leen `seoTitle`/`seoDescription`/`ogImage`/
+  `canonicalOverride` desde Sanity cuando el editor los completa).
+- **JSON-LD**: `Organization` global (`(site)/layout.tsx`), `Article` en
+  cada Insight, `BreadcrumbList` en `/casos/[slug]` e `/insights/[slug]`,
+  `FAQPage` en `/servicios-para-pymes`.
 
 ## Estructura
 
@@ -81,21 +117,21 @@ Las 15 páginas públicas están construidas, aprobadas y **congeladas**
 producción (ver "Sanity CMS"); el resto del contenido sigue siendo
 estático en código, a propósito — ver el detalle en esa misma sección.
 
-**Decisión de producto (pre-lanzamiento): Insights es teaser-only.** No
-existe página `/insights/[slug]` en `src/app/(site)/insights`, y no se va
-a construir para este lanzamiento — queda para una fase futura. El
-listado de Insights, Home's `FeaturedInsights` y las cinco secciones
-"Artículos relacionados" muestran siempre título, bajada y autor/categoría,
-nunca un link a `/insights/<slug>`: ese link solo se arma cuando
-`isInsightPublished(insight)` (definida en `src/lib/data/insights.ts`,
-`Boolean(insight.body)`) es verdadero, y `toInsightPreviewData`
-(`src/sanity/lib/insightPreview.ts`) fija `body: undefined` en el mapeo
-desde Sanity para todo Insight, sin excepción, sea cual sea el valor de
-`hasArticle` en el documento — así que ese link nunca se renderiza hoy en
-ningún lugar del sitio, verificado en `InsightPreview.tsx` y
-`RelatedArticles.tsx`, los dos únicos componentes que lo generarían. Si en
-el futuro se decide publicar artículos completos, esa ruta y el flujo que
-la habilita quedan explícitamente fuera del alcance actual.
+**Insights tiene página individual indexable.** `/insights/[slug]`
+(`src/app/(site)/insights/[slug]/page.tsx`) existe, con metadata
+dinámica (canonical, Open Graph, Twitter, usando `seoTitle`/
+`seoDescription`/`ogImage`/`canonicalOverride` cuando el editor los
+completa en Sanity), `Article` y `BreadcrumbList` JSON-LD, 404 real para
+slugs inexistentes y entrada en el sitemap. El listado de Insights,
+Home's `FeaturedInsights` y las cinco secciones "Artículos relacionados"
+muestran siempre título, bajada y autor/categoría, pero el link a
+`/insights/<slug>` solo se arma cuando el campo computado `hasArticle`
+de la query (`defined(body) && count(body) > 0 && defined(slug.current)`,
+en `src/sanity/lib/queries.ts`) es verdadero — verificado en
+`InsightPreview.tsx` y `RelatedArticles.tsx`, los dos únicos componentes
+que lo generan. Hoy esto depende de que cada Insight tenga `body`
+publicado (no solo guardado como borrador) en Sanity; la arquitectura no
+tiene ninguna otra restricción pendiente.
 
 ## Sanity CMS
 
@@ -138,9 +174,10 @@ puntuales, ninguna es el contenido migrado en sí:
   — es el copy fijo de intro de esa página (título + bajada), no un caso;
   el listado de casos en sí (`CASOS_LISTING`, en ese mismo archivo) ya no
   se usa fuera de la migración.
-- `RelatedArticles`/`InsightPreview` importan `isInsightPublished` de
-  `src/lib/data/insights.ts` como parte del gate que mantiene Insights
-  teaser-only (ver "Estado actual" más arriba).
+- `RelatedArticles`/`InsightPreview` enlazan a `/insights/<slug>` según
+  el campo computado `hasArticle` de la query, no según este archivo (ver
+  "Estado actual" más arriba) — `src/lib/data/insights.ts` ya no define
+  ningún gate, solo alimenta el script de migración.
 
 **Migración** (una vez configuradas las variables de Sanity):
 

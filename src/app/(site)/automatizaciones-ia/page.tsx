@@ -19,13 +19,15 @@ import {
   AUTOMATIZACIONES_RELATED_SLUGS,
   AUTOMATIZACIONES_FINAL_CTA,
 } from "@/lib/data/automatizaciones-ia";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved hero body for now.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: `${AUTOMATIZACIONES_HERO.eyebrow} — Pensamiento Lateral`,
   description: AUTOMATIZACIONES_HERO.body,
-};
+  path: "/automatizaciones-ia",
+});
 
 export default async function AutomatizacionesIaPage() {
   // No slug from final-copy.md's related list for this page exists in the

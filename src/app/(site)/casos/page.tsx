@@ -8,15 +8,17 @@ import { CASE_STUDIES_QUERY } from "@/sanity/lib/queries";
 import { CACHE_TAGS } from "@/sanity/lib/tags";
 import { urlFor } from "@/sanity/lib/image";
 import type { CaseStudyListItem } from "@/sanity/lib/types";
+import { buildMetadata } from "@/lib/seo";
 
 // CASOS_INTRO is the page's own static intro copy (title/body) — not a
 // caso — so it stays as approved static content, same as Insights' page
 // intro and Quiénes somos' team-section heading. Only the 5 case entries
 // themselves move to Sanity.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Casos — Pensamiento Lateral",
   description: CASOS_INTRO.body,
-};
+  path: "/casos",
+});
 
 // Local fallback while these cases don't have a Sanity featuredImage yet
 // — keyed by the caseStudy's own `slug` (stable identifier, not the

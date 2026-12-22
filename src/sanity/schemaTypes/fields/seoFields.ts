@@ -2,13 +2,12 @@ import { defineField } from "sanity";
 import type { FieldDefinition } from "sanity";
 
 /**
- * Shared SEO fields (CLAUDE.md #27/#28 groundwork) — spread into a
- * document's `fields` array, not a standalone object type, since there's
- * no shared editorial meaning beyond "these travel together." The public
- * SEO layer itself (metadata generation, canonical resolution, JSON-LD)
- * is explicitly not implemented yet — this only makes sure the schema
- * can carry the values once that phase starts, per the approved Sanity
- * architecture.
+ * Shared SEO fields (CLAUDE.md #27/#28) — spread into a document's
+ * `fields` array, not a standalone object type, since there's no shared
+ * editorial meaning beyond "these travel together." Consumed by
+ * `generateMetadata` on `/insights/[slug]` and `/casos/[slug]` (Etapa
+ * 2.1) — title/description/ogImage/canonicalOverride, when set here,
+ * take priority over each page's own fallback.
  */
 export const seoFields: FieldDefinition[] = [
   defineField({

@@ -706,7 +706,7 @@ CMS:
 Sanity
 
 Deployment:
-Vercel
+Netlify (GitHub `main` publica automáticamente)
 
 Animaciones:
 preferir CSS.
@@ -928,7 +928,7 @@ Evitar enlaces artificiales por SEO.
 
 La web existente NO debe tocarse durante el desarrollo.
 
-Trabajar primero en staging / preview Vercel.
+Trabajar primero en staging / Netlify Deploy Preview (PR hacia `main`).
 
 Antes de mover el dominio:
 

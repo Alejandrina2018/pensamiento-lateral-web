@@ -17,17 +17,38 @@ import {
   PYMES_FAQ,
   PYMES_FINAL_CTA,
 } from "@/lib/data/pymes";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved hero's first paragraph.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: `${PYMES_HERO.eyebrow} — Pensamiento Lateral`,
   description: PYMES_HERO.body[0],
+  path: "/servicios-para-pymes",
+});
+
+// FAQPage JSON-LD (CLAUDE.md #28) — built directly from PYMES_FAQ, the
+// same array FAQAccordion renders below. No question/answer here that
+// isn't already visible in the DOM.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: PYMES_FAQ.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
 };
 
 export default function ServiciosParaPymesPage() {
   return (
     <>
+      {/* < escaping prevents a literal "</script>" inside any FAQ string
+          from closing the tag early — JSON.stringify alone doesn't escape "<". */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
       <ServiceHero
         eyebrow={PYMES_HERO.eyebrow}
         title={PYMES_HERO.title}
