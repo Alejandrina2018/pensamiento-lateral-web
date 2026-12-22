@@ -21,13 +21,15 @@ import {
   INVESTIGACION_RELATED_SLUGS,
   INVESTIGACION_FINAL_CTA,
 } from "@/lib/data/investigacion";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE") — description reuses the approved hero body for now.
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: `${INVESTIGACION_HERO.eyebrow} — Pensamiento Lateral`,
   description: INVESTIGACION_HERO.body,
-};
+  path: "/investigacion",
+});
 
 export default async function InvestigacionPage() {
   const relatedInsights = await getRelatedInsights(INVESTIGACION_RELATED_SLUGS);

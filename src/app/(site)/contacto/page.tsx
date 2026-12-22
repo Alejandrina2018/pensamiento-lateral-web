@@ -4,13 +4,15 @@ import Button from "@/components/ui/Button";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import ChatBubbles from "@/components/visualizations/ChatBubbles";
 import { getContactEmail } from "@/lib/env";
+import { buildMetadata } from "@/lib/seo";
 
 // TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
 // PENDIENTE").
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contacto — Pensamiento Lateral",
   description: "Contanos cómo podemos ayudar a tu equipo.",
-};
+  path: "/contacto",
+});
 
 // Verbatim from content/final-copy.md — <!-- ROUTE: /contacto -->
 export default function ContactoPage() {
