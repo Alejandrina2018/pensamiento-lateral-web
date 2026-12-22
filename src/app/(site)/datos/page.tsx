@@ -21,11 +21,12 @@ import {
 } from "@/lib/data/datos";
 import { buildMetadata } from "@/lib/seo";
 
-// TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
-// PENDIENTE") — description reuses the approved hero body for now.
+// Dedicated SEO copy (Etapa 2.2) — distinct from the visible hero copy
+// above, never shown in the UI. Approved separately from final-copy.md.
 export const metadata: Metadata = buildMetadata({
-  title: `${DATOS_HERO.eyebrow} — Pensamiento Lateral`,
-  description: DATOS_HERO.body,
+  title: "Análisis de Datos y Business Intelligence — Pensamiento Lateral",
+  description:
+    "Integramos y analizamos datos dispersos para construir KPIs, dashboards y herramientas de Business Intelligence que facilitan la gestión.",
   path: "/datos",
 });
 

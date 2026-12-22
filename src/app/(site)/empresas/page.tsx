@@ -28,11 +28,12 @@ import {
 } from "@/lib/data/empresas";
 import { buildMetadata } from "@/lib/seo";
 
-// TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
-// PENDIENTE") — description reuses the approved hero's first paragraph.
+// Dedicated SEO copy (Etapa 2.2) — distinct from the visible hero copy
+// above, never shown in the UI. Approved separately from final-copy.md.
 export const metadata: Metadata = buildMetadata({
-  title: `${EMPRESAS_HERO.eyebrow} — Pensamiento Lateral`,
-  description: EMPRESAS_HERO.body[0],
+  title: "Investigación y Datos para Empresas — Pensamiento Lateral",
+  description:
+    "Ayudamos a empresas a comprender a sus clientes y mercados, integrar sus datos y mejorar procesos para tomar decisiones con mayor evidencia.",
   path: "/empresas",
 });
 
