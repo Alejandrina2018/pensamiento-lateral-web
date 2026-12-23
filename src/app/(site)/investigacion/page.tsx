@@ -23,11 +23,12 @@ import {
 } from "@/lib/data/investigacion";
 import { buildMetadata } from "@/lib/seo";
 
-// TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
-// PENDIENTE") — description reuses the approved hero body for now.
+// Dedicated SEO copy (Etapa 2.2) — distinct from the visible hero copy
+// above, never shown in the UI. Approved separately from final-copy.md.
 export const metadata: Metadata = buildMetadata({
-  title: `${INVESTIGACION_HERO.eyebrow} — Pensamiento Lateral`,
-  description: INVESTIGACION_HERO.body,
+  title: "Investigación de Mercado y Social — Pensamiento Lateral",
+  description:
+    "Estudios de mercado, marca, experiencia de clientes y opinión pública en Argentina. Investigamos comportamientos para generar evidencia y mejores decisiones.",
   path: "/investigacion",
 });
 

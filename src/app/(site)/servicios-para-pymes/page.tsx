@@ -19,11 +19,12 @@ import {
 } from "@/lib/data/pymes";
 import { buildMetadata } from "@/lib/seo";
 
-// TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
-// PENDIENTE") — description reuses the approved hero's first paragraph.
+// Dedicated SEO copy (Etapa 2.2) — distinct from the visible hero copy
+// above, never shown in the UI. Approved separately from final-copy.md.
 export const metadata: Metadata = buildMetadata({
-  title: `${PYMES_HERO.eyebrow} — Pensamiento Lateral`,
-  description: PYMES_HERO.body[0],
+  title: "Investigación Express y Tableros para Pymes — Pensamiento Lateral",
+  description:
+    "Investigación Express, Tablero de Gestión Pyme y automatización de procesos para comprender clientes, ordenar información y orientar decisiones.",
   path: "/servicios-para-pymes",
 });
 

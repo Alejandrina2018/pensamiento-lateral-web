@@ -21,11 +21,15 @@ import {
 } from "@/lib/data/automatizaciones-ia";
 import { buildMetadata } from "@/lib/seo";
 
-// TODO: dedicated SEO copy is pending (content/final-copy.md's "CONTENIDO
-// PENDIENTE") — description reuses the approved hero body for now.
+// Dedicated SEO copy (Etapa 2.2) — distinct from the visible hero copy
+// above, never shown in the UI. Approved separately from final-copy.md.
+// Description deliberately frames IA as applied alongside automatización
+// (never on its own), consistent with CLAUDE.md's positioning: IA is a
+// complementary capability, not the center of PL's identity.
 export const metadata: Metadata = buildMetadata({
-  title: `${AUTOMATIZACIONES_HERO.eyebrow} — Pensamiento Lateral`,
-  description: AUTOMATIZACIONES_HERO.body,
+  title: "Automatización de Procesos e IA Aplicada — Pensamiento Lateral",
+  description:
+    "Automatizamos procesos y desarrollamos asistentes y agentes conversacionales para reducir tareas repetitivas, agilizar operaciones y apoyar a los equipos.",
   path: "/automatizaciones-ia",
 });
 
